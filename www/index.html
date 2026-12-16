@@ -1,74 +1,177 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101010">
-<title>Black Gold Wallet</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080808">
+<title>BLACK GOLD WALLET</title>
 <style>
+:root{--gold:#d5ad55;--bg:#080808;--panel:#171717}
 *{box-sizing:border-box}
-body{
- margin:0;background:#101010;color:white;
- font-family:Arial,sans-serif;padding:22px
-}
-header{display:flex;justify-content:space-between;
- align-items:center;color:#d8b45b}
-.logo{font-size:21px;font-weight:bold}
-.card{
- background:linear-gradient(140deg,#292319,#111);
- border:1px solid #80662e;border-radius:18px;
- padding:24px;margin-top:30px
-}
-.small{color:#c5aa6a;font-size:12px}
-.balance{font-size:30px;margin:12px 0}
+body{margin:0;background:var(--bg);color:white;font-family:Arial,sans-serif}
+header{text-align:center;padding:22px;border-bottom:1px solid #40341e}
+.logo{font-size:25px;font-weight:900;color:var(--gold);letter-spacing:3px}
+.sub{font-size:10px;color:#aaa;letter-spacing:3px;margin-top:6px}
+main{max-width:520px;margin:auto;padding:20px 18px 100px}
+.page{display:none}.page.active{display:block}
+h2{font-size:22px}.gold{color:var(--gold)}
+.card{background:linear-gradient(145deg,#222,#101010);border:1px solid #514022;border-radius:16px;padding:19px;margin:15px 0}
+.small{color:#aaa;font-size:12px}
+.balance{font-size:30px;font-weight:bold;margin:15px 0;color:var(--gold)}
+input{width:100%;padding:14px;margin:7px 0;background:#101010;border:1px solid #444;border-radius:9px;color:white}
+button{width:100%;padding:14px;margin-top:10px;border:0;border-radius:9px;background:var(--gold);color:#111;font-weight:bold}
+button.secondary{background:#222;color:var(--gold);border:1px solid #70582d}
 .actions{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-button{
- background:#c6a354;color:#17130b;border:0;
- padding:16px;border-radius:12px;font-weight:bold;
- font-size:15px
-}
-h3{color:#d8b45b;margin-top:30px}
-.item{
- background:#202020;border-radius:12px;
- padding:17px;margin-top:12px
-}
-.status{color:#b9a16c;font-size:13px}
+.actions button{margin:0}
+nav{position:fixed;bottom:0;left:0;right:0;background:#111;border-top:1px solid #514022;display:grid;grid-template-columns:repeat(7,1fr);padding:10px 2px}
+nav button{background:none;color:#aaa;padding:5px 0;margin:0;font-size:10px}
+nav button.active{color:var(--gold)}
+.notice{font-size:11px;color:#c6a75c;line-height:1.5}
 </style>
 </head>
 <body>
 <header>
- <div class="logo">BLACK GOLD</div>
- <div>◆</div>
+<div class="logo">◆ BLACK GOLD</div>
+<div class="sub">SECURE DIGITAL WALLET</div>
 </header>
+<main>
 
+<section id="login" class="page active">
+<div class="card" style="text-align:center;margin-top:35px">
+<div style="font-size:55px;color:#d5ad55">◆</div>
+<h2>BLACK GOLD WALLET</h2>
+<p class="small">Tu patrimonio digital en tus manos</p>
+<input type="email" placeholder="Correo electrónico">
+<input type="password" placeholder="Contraseña">
+<button onclick="showPage('home')">INICIAR SESIÓN · VISTA PREVIA</button>
+<button class="secondary" onclick="showPage('register')">CREAR CUENTA</button>
+<p class="notice">Autenticación pendiente de integración. No uses contraseñas reales todavía.</p>
+</div>
+</section>
+
+<section id="register" class="page">
+<h2>Crear cuenta</h2>
 <div class="card">
- <div class="small">SALDO TOTAL</div>
- <div class="balance">0.00000000</div>
- <div class="small">BGCO · Black Gold Coin</div>
+<input placeholder="Nombre">
+<input type="email" placeholder="Correo electrónico">
+<input type="password" placeholder="Contraseña">
+<input type="password" placeholder="Confirmar contraseña">
+<button onclick="alert('El registro seguro se habilitará en la siguiente etapa.')">REGISTRARME</button>
+<button class="secondary" onclick="showPage('login')">VOLVER</button>
 </div>
+</section>
 
-<h3>MI BILLETERA</h3>
+<section id="home" class="page">
+<h2>Bienvenido a <span class="gold">BLACK GOLD</span></h2>
+<div class="card">
+<div class="small">SALDO TOTAL</div>
+<div class="balance">0.000000 BGCO</div>
+<div class="small">Black Gold Coin</div>
+</div>
 <div class="actions">
- <button onclick="alert('Módulo de recepción BGCO en desarrollo')">↓ Recibir</button>
- <button onclick="alert('Módulo de envío BGCO en desarrollo')">↑ Enviar</button>
+<button onclick="showPage('receive')">↓ RECIBIR</button>
+<button onclick="showPage('send')">↑ ENVIAR</button>
+<button onclick="showPage('swap')">⇄ INTERCAMBIAR</button>
+<button onclick="showPage('history')">◷ HISTORIAL</button>
 </div>
+<div class="card">
+<h3 class="gold">Mi activo principal</h3>
+<p>BGCO — Black Gold Coin</p>
+<p class="small">Billetera principal</p>
+</div>
+</section>
 
-<div class="item">
- <strong>Black Gold Coin</strong>
- <p class="status">BGCO · Blockchain SHA-256</p>
- <strong>0.00000000 BGCO</strong>
+<section id="receive" class="page">
+<h2>Recibir <span class="gold">BGCO</span></h2>
+<div class="card">
+<p class="small">Tu dirección pública</p>
+<p>Dirección pendiente de integración con la red BGCO.</p>
+<p class="notice">Todavía no envíes monedas a esta aplicación.</p>
 </div>
+</section>
 
-<h3>INTERCAMBIAR</h3>
-<div class="item">
- <strong>BGCO ↔ USDT</strong>
- <p class="status">Próximamente</p>
+<section id="send" class="page">
+<h2>Enviar <span class="gold">BGCO</span></h2>
+<div class="card">
+<input placeholder="Dirección del destinatario">
+<input type="number" placeholder="Cantidad BGCO">
+<button onclick="alert('Envíos pendientes de integración y pruebas de firma BGCO.')">CONTINUAR</button>
+<p class="notice">Los envíos reales todavía no están habilitados.</p>
 </div>
+</section>
 
-<h3>ACTIVIDAD</h3>
-<div class="item">
- <p class="status">Todavía no hay transacciones.</p>
+<section id="swap" class="page">
+<h2>Intercambio <span class="gold">SWAP</span></h2>
+<div class="card">
+<p class="small">PAGAS</p>
+<input type="number" placeholder="Cantidad BGCO">
+<p class="small">RECIBES</p>
+<input placeholder="USDT">
+<p class="notice">El intercambio requiere liquidez y un proveedor compatible. Aún no está activo.</p>
 </div>
+</section>
+
+<section id="history" class="page">
+<h2>Historial</h2>
+<div class="card">
+<p>No hay transacciones todavía.</p>
+<p class="small">Aquí aparecerán las operaciones confirmadas en la blockchain.</p>
+</div>
+</section>
+
+<section id="market" class="page">
+<h2>Mercado</h2>
+<div class="card">
+<h3 class="gold">BLACK GOLD COIN</h3>
+<p>BGCO</p>
+<p class="small">Datos de mercado pendientes de conexión.</p>
+</div>
+</section>
+
+<section id="deposit" class="page">
+<h2>Depósito</h2>
+<div class="card">
+<p>Los depósitos se habilitarán después de integrar la red BGCO.</p>
+</div>
+</section>
+
+<section id="withdraw" class="page">
+<h2>Retirar</h2>
+<div class="card">
+<p>Los retiros se habilitarán después de integrar y probar la firma de transacciones.</p>
+</div>
+</section>
+
+<section id="more" class="page">
+<h2>Más opciones</h2>
+<div class="card">
+<p>Seguridad</p>
+<p>Configuración</p>
+<p>Soporte</p>
+<button class="secondary" onclick="showPage('login')">CERRAR SESIÓN · VISTA PREVIA</button>
+</div>
+</section>
+
+</main>
+
+<nav>
+<button class="active" onclick="showPage('home',this)">⌂<br>Inicio</button>
+<button onclick="showPage('receive',this)">▣<br>Wallet</button>
+<button onclick="showPage('market',this)">◇<br>Mercado</button>
+<button onclick="showPage('deposit',this)">↓<br>Depósito</button>
+<button onclick="showPage('withdraw',this)">↑<br>Retiro</button>
+<button onclick="showPage('history',this)">◷<br>Historial</button>
+<button onclick="showPage('more',this)">•••<br>Más</button>
+</nav>
+
+<script>
+function showPage(id,button){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+const page=document.getElementById(id);
+if(page)page.classList.add('active');
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+if(button)button.classList.add('active');
+}
+</script>
 </body>
 </html>
