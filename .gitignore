@@ -1,7 +1,11 @@
 node_modules/
 android/.gradle/
-android/**/build/
-android/local.properties
+android/build/
+android/app/build/
+*.apk
+*.aab
+backup/
+www/index.backup.html
 .env
-*.jks
-*.keystore
+.env.*
+!.env.example
