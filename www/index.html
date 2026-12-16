@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101010">
+<title>Black Gold Wallet</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#101010;color:white;
+ font-family:Arial,sans-serif;padding:22px
+}
+header{display:flex;justify-content:space-between;
+ align-items:center;color:#d8b45b}
+.logo{font-size:21px;font-weight:bold}
+.card{
+ background:linear-gradient(140deg,#292319,#111);
+ border:1px solid #80662e;border-radius:18px;
+ padding:24px;margin-top:30px
+}
+.small{color:#c5aa6a;font-size:12px}
+.balance{font-size:30px;margin:12px 0}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{
+ background:#c6a354;color:#17130b;border:0;
+ padding:16px;border-radius:12px;font-weight:bold;
+ font-size:15px
+}
+h3{color:#d8b45b;margin-top:30px}
+.item{
+ background:#202020;border-radius:12px;
+ padding:17px;margin-top:12px
+}
+.status{color:#b9a16c;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">BLACK GOLD</div>
+ <div>◆</div>
+</header>
+
+<div class="card">
+ <div class="small">SALDO TOTAL</div>
+ <div class="balance">0.00000000</div>
+ <div class="small">BGCO · Black Gold Coin</div>
+</div>
+
+<h3>MI BILLETERA</h3>
+<div class="actions">
+ <button onclick="alert('Módulo de recepción BGCO en desarrollo')">↓ Recibir</button>
+ <button onclick="alert('Módulo de envío BGCO en desarrollo')">↑ Enviar</button>
+</div>
+
+<div class="item">
+ <strong>Black Gold Coin</strong>
+ <p class="status">BGCO · Blockchain SHA-256</p>
+ <strong>0.00000000 BGCO</strong>
+</div>
+
+<h3>INTERCAMBIAR</h3>
+<div class="item">
+ <strong>BGCO ↔ USDT</strong>
+ <p class="status">Próximamente</p>
+</div>
+
+<h3>ACTIVIDAD</h3>
+<div class="item">
+ <p class="status">Todavía no hay transacciones.</p>
+</div>
+</body>
+</html>
